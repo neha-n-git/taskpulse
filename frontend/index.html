@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskPulse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>TaskPulse</h1>
+    <p>Plan work, track progress and see completion statistics update in real time.</p>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Statistics">
+      <div class="card"><span id="stat-total">0</span><label>Total</label></div>
+      <div class="card"><span id="stat-todo">0</span><label>To do</label></div>
+      <div class="card"><span id="stat-in_progress">0</span><label>In progress</label></div>
+      <div class="card"><span id="stat-done">0</span><label>Done</label></div>
+      <div class="card warn"><span id="stat-overdue">0</span><label>Overdue</label></div>
+      <div class="card ok"><span id="stat-completion_rate">0%</span><label>Completion</label></div>
+    </section>
+
+    <section class="panel">
+      <h2>New task</h2>
+      <form id="task-form" novalidate>
+        <div class="row">
+          <div class="field grow">
+            <label for="title">Title</label>
+            <input id="title" name="title" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="due_date">Due date</label>
+            <input id="due_date" name="due_date" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="2" maxlength="1000"></textarea>
+        </div>
+        <button type="submit" class="primary">Add task</button>
+        <span id="form-error" class="error" role="alert"></span>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-head">
+        <h2>Tasks</h2>
+        <div class="filters">
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="todo">To do</option>
+            <option value="in_progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+          <select id="filter-priority" aria-label="Filter by priority">
+            <option value="">All priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+      <ul id="task-list"></ul>
+      <p id="empty" class="muted" hidden>No tasks match the current filters.</p>
+      <p id="load-error" class="error"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: taskpulse-alerts
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: taskpulse.rules
+      rules:
+        - alert: TaskPulseBackendDown
+          expr: absent(up{job="backend", namespace="taskpulse"} == 1)
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: No healthy TaskPulse backend targets
+            description: Prometheus has not seen a healthy backend target for over a minute.
+        - alert: TaskPulseHighErrorRate
+          expr: |
+            sum(rate(taskpulse_http_requests_total{status=~"5.."}[2m]))
+              / sum(rate(taskpulse_http_requests_total[2m])) > 0.05
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: More than 5 percent of API requests are failing
+            description: The share of HTTP 5xx responses has stayed above 5 percent for two minutes.
+        - alert: TaskPulseHighLatency
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(taskpulse_http_request_duration_seconds_bucket[5m]))) > 0.5
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: API p95 latency is above 500 ms
+            description: The 95th percentile request latency has exceeded 0.5 seconds for five minutes.
+        - alert: TaskPulsePodRestarting
+          expr: increase(kube_pod_container_status_restarts_total{namespace="taskpulse"}[15m]) > 2
+          labels:
+            severity: warning
+          annotations:
+            summary: A TaskPulse container is restarting repeatedly
+            description: A container in the taskpulse namespace restarted more than twice in 15 minutes.
