@@ -14,7 +14,7 @@ resources:
 images:
 - name: taskpulse-backend
   newName: docker.io/nehane/taskpulse-backend
-  newTag: 1974128e7148f3a2da32b3935d33838f8b2c50ac
+  newTag: 22f7bd041987a722fd971b833525e4601162334d
 - name: taskpulse-frontend
   newName: docker.io/nehane/taskpulse-frontend
-  newTag: 1974128e7148f3a2da32b3935d33838f8b2c50ac
+  newTag: 22f7bd041987a722fd971b833525e4601162334d
