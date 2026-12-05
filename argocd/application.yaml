@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/GITHUB_USERNAME/taskpulse.git
+    repoURL: https://github.com/neha-n-git/taskpulse.git
     targetRevision: main
     path: k8s
   destination:
