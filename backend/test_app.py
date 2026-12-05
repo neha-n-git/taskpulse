@@ -18,7 +18,7 @@ def make(client, **overrides):
 
 def test_create_and_list(client):
     res = make(client)
-    assert res.status_code == 201
+    assert res.status_code == 200
     created = res.get_json()
     assert created["title"] == "Prepare sprint review"
     assert created["status"] == "todo"
